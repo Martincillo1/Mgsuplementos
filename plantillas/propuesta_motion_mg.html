@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Propuesta creativa · MG Suplementos en movimiento</title>
+<style>
+  @font-face{font-family:"Archivo";src:url(assets/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+  :root{--bg:#0B0B0C;--card:#141416;--card2:#1C1C1F;--line:#2A2A2F;
+        --red:#E64840;--yellow:#FFC400;--bone:#F8F7F4;--gray:#8A8A90;--dim:#55555C;--wa:#25D366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1600px;height:975px;background:var(--bg);color:var(--bone);font-family:Inter,sans-serif;
+       padding:34px 40px;position:relative;overflow:hidden}
+  body::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(800px 420px at 92% 0%,rgba(230,72,64,.16),transparent 60%),
+               radial-gradient(700px 380px at 0% 100%,rgba(255,196,0,.08),transparent 60%)}
+  .x{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.5px}
+  svg.defs{position:absolute;width:0;height:0}
+
+  header{display:grid;grid-template-columns:auto 1fr 600px;gap:28px;align-items:center;margin-bottom:24px;position:relative}
+  .mark{width:150px}
+  .kicker{font:700 12px/1 Inter;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:40px;line-height:.95}
+  h1 span{color:var(--red)}
+  .diag{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .diag h4{font:800 11px/1 Inter;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-bottom:9px}
+  .diag li{list-style:none;font-size:12.5px;line-height:1.4;color:#d4d4d8;padding-left:18px;position:relative;margin-bottom:5px}
+  .diag li::before{content:"→";position:absolute;left:0;color:var(--red);font-weight:800}
+  .diag b{color:var(--bone)}
+
+  .concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+  .c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+  .c.rec{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 20px 60px -30px rgba(230,72,64,.6)}
+  .chead{display:flex;justify-content:space-between;align-items:flex-start}
+  .cnum{font-size:44px;line-height:.8;color:var(--dim)}
+  .badge{font:800 10px/1 Inter;letter-spacing:1.5px;text-transform:uppercase;padding:6px 9px;border-radius:20px}
+  .cname{font-size:25px;line-height:1}
+  .ctag{font-size:13px;line-height:1.45;color:#c9c9ce;min-height:56px}
+  .ctag b{color:var(--bone)}
+  .frames{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .ph{aspect-ratio:9/16;border-radius:12px;background:#000;border:1.5px solid var(--line);position:relative;overflow:hidden}
+  .cap{font:600 10px/1.3 Inter;color:var(--gray);margin-top:6px;text-align:center}
+  .cap b{color:var(--bone)}
+  .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:12px;line-height:1.4;border-top:1px solid var(--line);padding-top:12px}
+  .meta dt{color:var(--gray);font-weight:600}
+  .meta dd{color:#e2e2e6}
+  .meta dd b{color:var(--bone)}
+  .fill{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+  .mono{font-family:"DejaVu Sans Mono",monospace}
+
+  /* barbell */
+  .bar{position:relative;width:118px;height:70px}
+  .bar .rod{position:absolute;left:0;right:0;top:33px;height:4px;background:#bdbdc2;border-radius:2px}
+  .bar .pl{position:absolute;top:50%;transform:translateY(-50%);width:9px;border-radius:3px;background:var(--yellow)}
+  .bar .pl.r{background:var(--red)}
+  .bar .col{position:absolute;top:27px;width:4px;height:16px;background:#bdbdc2;border-radius:1px}
+
+  .bottom{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:16px;margin-top:18px;position:relative}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px}
+  .p h3{font:800 12px/1 Inter;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;color:var(--gray)}
+  .sw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .sw .k{height:38px;border-radius:9px;border:1px solid var(--line)}
+  .sw p{font:600 10px/1.3 Inter;color:var(--gray);margin-top:5px}
+  .sw p b{display:block;color:var(--bone)}
+  .typo{display:flex;align-items:baseline;gap:14px}
+  .typo .a{font-size:34px;line-height:1}
+  .typo p{font-size:12px;line-height:1.45;color:#c9c9ce}
+  .plan li{list-style:none;display:grid;grid-template-columns:64px 1fr;gap:10px;font-size:12.5px;line-height:1.35;color:#d4d4d8;margin-bottom:7px}
+  .plan li span{font:800 10px/18px Inter;letter-spacing:1px;color:var(--bg);background:var(--red);border-radius:5px;text-align:center;height:18px}
+  .plan li:nth-child(2) span{background:var(--yellow)}
+  .plan li:nth-child(3) span{background:var(--bone)}
+  footer{position:absolute;left:40px;right:40px;bottom:16px;display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <path id="arm" d="M747.25,361.29c-1.9-4.92-2.66-10.54-3.11-15.79a74.19,74.19,0,0,1-.1-10.33c.55-11-2-20.12-8.58-28.74-18.07-23.68-34.48-48.74-46.06-77.26-2.4-5.93-5.35-7.58-10.92-6.14-8.93,2.32-18,3.62-27.32,2.34-3.73-.52-5.86,1.57-6.79,5.7-1,4.57-2.25,9.08-3.7,13.49-1.25,3.82-.75,6.9,2,9.92,3.26,3.64,6.59,7.25,7,12.91.1,1.35,1.34,2.88,2.36,3.93,3.22,3.3,6.65,3.12,11.24.06,4.12-2.75,8.36-5.24,13.37-8.34.75,5.4,1.75,9.56,1.85,13.71.29,11.59,0,23.19.41,34.8.19,4.61,1.83,9.23,2.85,14.09-17.28-1.93-32.24,1.66-45.24,12.95-1.21-.6-2.52-1.26-3.85-1.89a69.49,69.49,0,0,0-17.91-5.65l5.86,35.06c3.35,20.16,2.29,38.2-3.17,54a40.77,40.77,0,0,0,14.45-7.48,4.5,4.5,0,0,1,3.42-.72c33.43,6.66,62.65-3.63,89.17-24.14,3.75-2.91,7.13-4.93,11.93-5C747,382.53,751.57,372.55,747.25,361.29Z" fill="#E64840"/>
+    <path id="M" d="M307.24,170.53H391.5A12.58,12.58,0,0,1,403.93,183V480.39a12.58,12.58,0,0,1-12.43,12.43H308.16a12.58,12.58,0,0,1-12.43-12.43V337.66L262.12,404a19.28,19.28,0,0,1-8.29,8.52,22.93,22.93,0,0,1-11,3H211.47q-7.83,0-12.89-4.14T192.14,404l-33.61-66.3V480.39a12.58,12.58,0,0,1-12.44,12.43H62.76a12.57,12.57,0,0,1-12.43-12.43V183a12.57,12.57,0,0,1,12.43-12.43H147q12.89,0,19.79,12.43l60.32,110.5L287.45,183Q294.35,170.54,307.24,170.53Z"/>
+    <path id="G" d="M495.84,341.89l96.57-16.09a9.23,9.23,0,0,1,10.49,7.49l5.88,35.3q8.44,50.63-21.95,80.84t-87,39.65q-56.61,9.44-95.05-8.68T358,412.28L351.61,374q-4.17-25,2.47-45.79a81.32,81.32,0,0,1,22.33-35.42q30.84-28.5,84.46-37.44a191.55,191.55,0,0,1,49.77-2.22q23.13,2.24,37.76,8.84A123.15,123.15,0,0,1,574,277.21q19.31,15.19,21.6,29a6.71,6.71,0,0,1-1.34,5.31,7.29,7.29,0,0,1-4.81,2.94L514.22,327q-6.66,1.11-10.15-1.35-12.06-8.75-29.88-5.78t-26.87,11.28q-9.06,8.29-7.32,18.69l8.92,53.52q2.1,12.6,13.27,18t29.32,2.39q18.15-3,26.78-11.82t7.35-18.51L505,396.84a9.23,9.23,0,0,1-10.49-7.49l-6.16-37a9.22,9.22,0,0,1,7.5-10.49Z" fill="#E64840"/>
+  </defs>
+</svg>
+
+<header>
+  <svg class="mark" viewBox="40 155 725 355"><use href="#M" fill="#F8F7F4"/><use href="#G"/><use href="#arm"/></svg>
+  <div>
+    <div class="kicker">Propuesta creativa · Motion graphics</div>
+    <h1 class="x">MG, en <span>movimiento</span></h1>
+  </div>
+  <div class="diag">
+    <h4>Lo que vi en tu logo y en mgsuplementos.shop</h4>
+    <ul>
+      <li>Tu logo ya trae un <b>personaje: el brazo</b>. Hoy está quieto; ese es tu mejor recurso de animación.</li>
+      <li>Tu diferencial real es el <b>mayoreo escalonado −15 / −17 / −20 %</b>, y hoy se ve como una tabla.</li>
+      <li>El logo es <b>rojo</b> y la web es <b>amarillo</b>. Propuesta: rojo = marca, amarillo = precio y mayoreo.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="concepts">
+
+  <!-- A -->
+  <div class="c rec">
+    <div class="chead"><div class="cnum x">A</div><div class="badge" style="background:var(--red);color:var(--bone)">Recomendado · base</div></div>
+    <div class="cname x">El Flex MG</div>
+    <p class="ctag">Tu logo se vuelve un <b>sello animado</b>: la M cae como peso muerto, la G rueda como disco y el brazo <b>flexiona en el golpe de la música</b>. Abre y cierra todos tus videos.</p>
+    <div class="frames">
+      <div>
+        <div class="ph"><div class="fill">
+          <div style="display:flex;gap:14px;opacity:.45;margin-bottom:2px">
+            <i style="width:2px;height:12px;background:var(--bone)"></i><i style="width:2px;height:20px;background:var(--bone)"></i><i style="width:2px;height:12px;background:var(--bone)"></i></div>
+          <svg width="74" viewBox="45 165 365 335"><use href="#M" fill="#F8F7F4"/></svg>
+          <div style="width:84px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);margin-top:-2px"></div>
+          <div class="x" style="font-size:9px;color:var(--gray);margin-top:10px;letter-spacing:1px">¡PUM!</div>
+        </div></div>
+        <div class="cap"><b>0.0 s</b> · La M cae pesada y rebota</div>
+      </div>
+      <div>
+        <div class="ph"><div class="fill">
+          <div style="position:relative;width:96px;height:96px;display:grid;place-items:center">
+            <div style="position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(230,72,64,.5)"></div>
+            <svg width="70" viewBox="345 245 270 235" style="transform:rotate(-35deg)"><use href="#G"/></svg>
+          </div>
+          <div class="cap" style="margin:0">↻ gira como disco</div>
+        </div></div>
+        <div class="cap"><b>0.4 s</b> · La G rueda y encaja</div>
+      </div>
+      <div>
+        <div class="ph" style="background:radial-gradient(circle at 60% 45%,rgba(230,72,64,.35),#000 65%)"><div class="fill">
+          <svg width="118" viewBox="40 155 725 355"><use href="#M" fill="#F8F7F4"/><use href="#G"/><use href="#arm" style="transform-origin:650px 380px;transform:rotate(-8deg)"/></svg>
+          <div class="x" style="font-size:14px;color:var(--bone);margin-top:6px">¡FLEX!</div>
+          <div style="font:600 8.5px/1 Inter;color:var(--gray)">mgsuplementos.shop</div>
+        </div></div>
+        <div class="cap"><b>0.9 s</b> · Flex en el beat + sello</div>
+      </div>
+    </div>
+    <dl class="meta">
+      <dt>Firma</dt><dd><b>1.5 s</b>, siempre igual: así la gente reconoce que el video es tuyo antes de leer.</dd>
+      <dt>Se usa en</dt><dd>Intro y cierre de Reels y TikTok, sticker GIF para Stories y la carga de la web.</dd>
+    </dl>
+  </div>
+
+  <!-- B -->
+  <div class="c rec" style="border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow),0 20px 60px -30px rgba(255,196,0,.5)">
+    <div class="chead"><div class="cnum x">B</div><div class="badge" style="background:var(--yellow);color:var(--bg)">Recomendado · vende</div></div>
+    <div class="cname x">Carga la barra</div>
+    <p class="ctag">Tu mayoreo convertido en un ejercicio: <b>cada nivel de compra es un disco</b> que se carga en la barra. Mientras más pesa el pedido, más descuento levantas.</p>
+    <div class="frames">
+      <div>
+        <div class="ph"><div class="fill">
+          <div class="x" style="font-size:10px;color:var(--gray)">Tu pedido</div>
+          <div class="x" style="font-size:22px">$0</div>
+          <div class="bar"><div class="rod"></div><div class="col" style="left:22px"></div><div class="col" style="right:22px"></div></div>
+          <div style="font:600 9px/1.2 Inter;color:var(--gray)">Mezcla marcas.<br>Cuenta el total.</div>
+        </div></div>
+        <div class="cap"><b>0–2 s</b> · La barra vacía</div>
+      </div>
+      <div>
+        <div class="ph"><div class="fill">
+          <div class="x" style="font-size:22px">$3,500</div>
+          <div class="bar"><div class="rod"></div>
+            <div class="pl" style="left:12px;height:46px"></div><div class="pl" style="right:12px;height:46px"></div>
+            <div class="col" style="left:22px"></div><div class="col" style="right:22px"></div></div>
+          <div class="x" style="font-size:18px;color:var(--yellow)">−15%</div>
+        </div></div>
+        <div class="cap"><b>2–6 s</b> · Entra el 1er disco: ¡clank!</div>
+      </div>
+      <div>
+        <div class="ph" style="background:radial-gradient(circle at 50% 50%,rgba(255,196,0,.22),#000 70%)"><div class="fill">
+          <div class="x" style="font-size:20px">$15,000</div>
+          <div class="bar"><div class="rod"></div>
+            <div class="pl r" style="left:0;height:62px"></div><div class="pl" style="left:10px;height:54px"></div><div class="pl" style="left:20px;height:46px"></div>
+            <div class="pl" style="right:20px;height:46px"></div><div class="pl" style="right:10px;height:54px"></div><div class="pl r" style="right:0;height:62px"></div></div>
+          <div class="x" style="font-size:13px;background:var(--red);padding:4px 7px;border-radius:4px;transform:rotate(-5deg)">−20% desbloqueado</div>
+        </div></div>
+        <div class="cap"><b>6–10 s</b> · Barra llena: −20%</div>
+      </div>
+    </div>
+    <dl class="meta">
+      <dt>Firma</dt><dd>Sonido de disco metálico en cada nivel y la barra que se dobla al final.</dd>
+      <dt>Se usa en</dt><dd>Serie para gyms y tiendas. <b>Extra:</b> la barra puede ir en el carrito de tu web y cargarse según el total.</dd>
+    </dl>
+  </div>
+
+  <!-- C -->
+  <div class="c">
+    <div class="chead"><div class="cnum x">C</div><div class="badge" style="border:1px solid var(--line);color:var(--gray)">Serie semanal</div></div>
+    <div class="cname x">Llegó a Bodega</div>
+    <p class="ctag">Estética de <b>almacén real</b>: etiqueta de envío, código de barras y sello. Cada reabasto o novedad se presenta como un <b>“drop”</b> que se acaba.</p>
+    <div class="frames">
+      <div>
+        <div class="ph"><div class="fill" style="justify-content:flex-start;padding-top:34px">
+          <div style="width:92px;height:8px;background:#2a2a2f;border-radius:3px"></div>
+          <div class="mono" style="width:80px;background:var(--bone);color:#111;font-size:7.5px;line-height:1.5;text-align:left;padding:7px;margin-top:-4px;border-radius:0 0 3px 3px">
+            <b style="font-size:9px">BODEGA MG</b><br>LOTE ··· 1210<br>ORIGEN · USA<br>ORIGINAL ✓<br>━━━━━━━━━</div>
+          <div class="cap" style="margin:4px 0 0">↓ se imprime</div>
+        </div></div>
+        <div class="cap"><b>0–2 s</b> · Sale la etiqueta</div>
+      </div>
+      <div>
+        <div class="ph"><div class="fill">
+          <div style="position:relative;width:96px;height:46px;background:repeating-linear-gradient(90deg,#F8F7F4 0 2px,transparent 2px 4px,#F8F7F4 4px 5px,transparent 5px 8px,#F8F7F4 8px 11px,transparent 11px 12px)">
+            <div style="position:absolute;left:-6px;right:-6px;top:20px;height:2px;background:var(--red);box-shadow:0 0 10px 2px var(--red)"></div></div>
+          <div class="x" style="font-size:11px;margin-top:4px">[ Producto ]</div>
+          <div style="display:flex;gap:3px;flex-wrap:wrap;justify-content:center;padding:0 8px">
+            <span style="font:700 7.5px/1 Inter;border:1px solid var(--line);border-radius:9px;padding:3px 5px">Chocolate</span>
+            <span style="font:700 7.5px/1 Inter;border:1px solid var(--line);border-radius:9px;padding:3px 5px">Vainilla</span>
+            <span style="font:700 7.5px/1 Inter;border:1px solid var(--line);border-radius:9px;padding:3px 5px">Fresa</span></div>
+        </div></div>
+        <div class="cap"><b>2–7 s</b> · Escaneo: producto y sabores</div>
+      </div>
+      <div>
+        <div class="ph"><div class="fill">
+          <div class="mono" style="width:84px;height:96px;background:var(--bone);border-radius:3px;opacity:.9"></div>
+          <div style="position:absolute;top:36%;width:84px;height:84px;border-radius:50%;border:3px solid var(--red);display:grid;place-items:center;transform:rotate(-14deg);background:rgba(230,72,64,.12)">
+            <div class="x" style="font-size:12px;line-height:1;color:var(--red)">Surtido<br>hoy</div></div>
+          <div style="font:700 9px/1 Inter;color:var(--yellow);position:absolute;bottom:22px">⚡ Envío rápido</div>
+        </div></div>
+        <div class="cap"><b>7–10 s</b> · Sello rojo: ¡SURTIDO!</div>
+      </div>
+    </div>
+    <dl class="meta">
+      <dt>Firma</dt><dd>Impresora, escáner y sello, con texto en fuente de máquina.</dd>
+      <dt>Se usa en</dt><dd>Novedades, reabastos y productos <b>top</b>. Formato fijo y rápido de producir cada semana.</dd>
+    </dl>
+  </div>
+
+</section>
+
+<section class="bottom">
+  <div class="p">
+    <h3>Sistema visual unificado (logo + web)</h3>
+    <div class="sw">
+      <div><div class="k" style="background:#E64840"></div><p><b>Rojo MG</b>#E64840 · marca</p></div>
+      <div><div class="k" style="background:#FFC400"></div><p><b>Amarillo</b>#FFC400 · precio</p></div>
+      <div><div class="k" style="background:#0B0B0C"></div><p><b>Negro</b>#0B0B0C · fondo</p></div>
+      <div><div class="k" style="background:#F8F7F4"></div><p><b>Hueso</b>#F8F7F4 · texto</p></div>
+      <div><div class="k" style="background:#25D366"></div><p><b>WhatsApp</b>#25D366 · solo CTA</p></div>
+    </div>
+  </div>
+  <div class="p">
+    <h3>Tipografía</h3>
+    <div class="typo">
+      <div class="a x" style="text-transform:none">Aa</div>
+      <p><b style="color:var(--bone)">Archivo Expanded Black</b>: títulos y precios (la que ya usa tu web, más ancha y pesada).<br><b style="color:var(--bone)">Inter</b>: textos y datos.</p>
+    </div>
+  </div>
+  <div class="p">
+    <h3>Plan de arranque</h3>
+    <ul class="plan">
+      <li><span>SEM 1</span><div>Animo <b>El Flex MG</b> (intro y cierre), listo para todos los videos.</div></li>
+      <li><span>SEM 2</span><div>3 videos de <b>Carga la barra</b> para gyms y tiendas.</div></li>
+      <li><span>SEM 3+</span><div>Serie <b>Llegó a Bodega</b>: 1 o 2 videos por semana.</div></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span><b style="color:var(--gray)">MG Suplementos</b> · Propuesta creativa v1 · Motion graphics</span>
+  <span>Cuadros de video en formato 9:16 · 1080×1920 · 30 fps</span>
+</footer>
+
+</body>
+</html>
